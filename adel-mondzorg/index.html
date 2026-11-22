@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Adel Mondzorg</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Open+Sans:wght@400;500;600&family=Cairo:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: echte praktijksite. Bovenbalk + kop met logo en menu, één pagina tegelijk via #hash, brede voettekst. */
+:root{
+  --bg:#ffffff;
+  --tint:#f1f6f5;        /* lichte zeegroene vlakken */
+  --ink:#122b38;
+  --muted:#52677a;
+  --line:#dde6e5;
+  --accent:#0d6f6b;      /* zeegroen */
+  --accent-ink:#ffffff;
+  --accent-soft:#d9eeec;
+  --deep:#0c2f3a;        /* donkere band */
+  --deep-ink:#e8f1f1;
+  --sand:#e9c98f;        /* warm detail in logo en accenten */
+  --yes:#1d7a4a; --yes-bg:#e1f3e8;
+  --cond:#9a5b00; --cond-bg:#fbefd9;
+  --no:#6b7680;  --no-bg:#eceff1;
+  --pol:#2c5aa0; --pol-bg:#e3ebf8;
+  --font-display:"Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body:"Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar:"Cairo", "Segoe UI", Tahoma, sans-serif;
+  --font-ar-display:"Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e181d; --tint:#132229; --ink:#e7eff1; --muted:#9fb2bc; --line:#25373f;
+    --accent:#5cc2bb; --accent-ink:#06201f; --accent-soft:#173a3b; --deep:#08262f; --deep-ink:#dceaea; --sand:#e2c28a;
+    --yes:#7fd6a4; --yes-bg:#173a2a; --cond:#f0c070; --cond-bg:#3b2e15;
+    --no:#a7b3bc; --no-bg:#222f36; --pol:#9bbcf0; --pol-bg:#1d2d47;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e181d; --tint:#132229; --ink:#e7eff1; --muted:#9fb2bc; --line:#25373f;
+  --accent:#5cc2bb; --accent-ink:#06201f; --accent-soft:#173a3b; --deep:#08262f; --deep-ink:#dceaea; --sand:#e2c28a;
+  --yes:#7fd6a4; --yes-bg:#173a2a; --cond:#f0c070; --cond-bg:#3b2e15;
+  --no:#a7b3bc; --no-bg:#222f36; --pol:#9bbcf0; --pol-bg:#1d2d47;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65}
+html[lang="ar"] body{font-family:var(--font-ar);line-height:1.85}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15;font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.25rem)}
+h3{font-size:1.15rem;letter-spacing:-.005em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:var(--font-ar-display);font-weight:700;letter-spacing:0;line-height:1.45}
+html[lang="ar"] h1{font-size:clamp(1.8rem,4.2vw,2.8rem)}
+p{margin:0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.ph{background:var(--cond-bg);color:var(--cond);border-radius:4px;padding:0 4px;font-weight:500}
+
+/* Bovenbalk */
+.topline{background:var(--deep);color:var(--deep-ink);font-size:.85rem}
+.topline .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:7px;flex-wrap:wrap}
+.topline .tl-left{display:flex;gap:18px;flex-wrap:wrap;opacity:.9}
+.topline .tl-left span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:600px){.topline .tl-left span+span{display:none}}
+.langs{display:flex;gap:2px}
+.langs button{font:inherit;font-size:.82rem;border:0;background:transparent;color:var(--deep-ink);opacity:.75;padding:3px 9px;border-radius:5px;cursor:pointer}
+.langs button[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.14);font-weight:600}
+.langs button[lang="ar"]{font-family:var(--font-ar)}
+
+/* Kop */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.logo .mark{flex:none}
+.wm{display:inline-grid;line-height:1;font-family:var(--font-display)}
+.wm-t{font-size:1.45rem;letter-spacing:-.01em;white-space:nowrap}
+.wm-t b{font-weight:600;color:var(--accent)}
+.wm-t span{font-weight:400;color:var(--ink);margin-left:.2em}
+.wm-smile{width:58%;height:9px;margin-top:2px;margin-left:2%;overflow:visible}
+footer .wm-t span{color:var(--deep-ink)}
+footer .wm-t b{color:var(--sand)}
+.logo .words{display:grid;line-height:1}
+.logo .w1{font-family:var(--font-display);font-weight:700;font-size:1.55rem;letter-spacing:-.02em}
+.logo .w2{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:600}
+html[lang="ar"] .logo .w1{font-family:var(--font-ar-display);font-size:1.35rem}
+html[lang="ar"] .logo .w2{letter-spacing:0;font-size:.78rem;text-transform:none}
+nav.menu{display:flex;align-items:center;gap:4px}
+nav.menu a{text-decoration:none;color:var(--ink);font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav.menu a:hover{background:var(--tint)}
+nav.menu a[aria-current="page"]{color:var(--accent)}
+nav.menu a.cta{background:var(--accent);color:var(--accent-ink);margin-inline-start:6px}
+nav.menu a.cta:hover{filter:brightness(1.08);background:var(--accent)}
+.burger{display:none;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+@media (max-width:900px){
+  .burger{display:block}
+  nav.menu{display:none;position:absolute;inset:100% 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:12px}
+  nav.menu a.cta{margin:6px 0 0;text-align:center}
+}
+
+/* Algemene secties */
+main{display:block}
+.band{padding-block:72px}
+.band.tint{background:var(--tint)}
+.band.deep{background:var(--deep);color:var(--deep-ink)}
+.band.deep .lead{color:var(--deep-ink);opacity:.85}
+.band.tight{padding-block:48px}
+.sec-head{display:grid;gap:12px;margin-bottom:32px;max-width:720px}
+.kicker{color:var(--accent);font-weight:600;font-size:.95rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);background:transparent}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+
+/* Hero */
+.hero{padding-block:64px 72px;background:linear-gradient(180deg,var(--tint),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-text{display:grid;gap:22px}
+.hero.nophoto .wrap{grid-template-columns:1fr}
+.hero-photo,.photo{margin:0;border-radius:18px;overflow:hidden;background:var(--tint)}
+.hero-photo{aspect-ratio:4/4.6}
+.hero-photo.round,.portrait-img{aspect-ratio:1;border-radius:50%;background:none;max-width:460px;width:100%;justify-self:center;box-shadow:0 0 0 10px var(--bg),0 0 0 12px var(--sand)}
+.portrait-img{margin:0}
+.portrait-img img{width:100%;height:auto;display:block;border-radius:50%}
+.hero-photo img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo{aspect-ratio:4/3}
+.photo.wide{aspect-ratio:21/8}
+@media (max-width:860px){.hero-photo{aspect-ratio:4/3}.hero-photo.round{aspect-ratio:1;max-width:320px}.photo.wide{aspect-ratio:16/9}}
+.split.rev>.photo{order:0}
+.usp{border-bottom:1px solid var(--line)}
+.usp ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;gap:10px 32px;font-size:.95rem}
+.usp li{display:flex;gap:8px;align-items:baseline}
+.usp li::before{content:"✓";color:var(--accent);font-weight:700}
+.usp span{color:var(--muted)}
+.hero-visual{position:relative;aspect-ratio:4/4.4;max-width:100%;border-radius:28px;background:var(--accent);overflow:hidden;display:grid;place-items:center}
+.hero-visual .bigmark{width:62%;color:var(--accent-ink);opacity:.95}
+.hero-visual .pattern{position:absolute;inset:0;opacity:.08;color:var(--accent-ink)}
+.chip{position:absolute;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:500;box-shadow:0 8px 24px rgba(10,40,45,.18);display:flex;gap:8px;align-items:center}
+.chip b{color:var(--accent)}
+.chip.c1{inset-block-start:9%;inset-inline-start:-0px;margin-inline-start:16px}
+.chip.c2{inset-block-end:12%;inset-inline-end:16px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-visual{aspect-ratio:16/11}}
+
+/* Vertrouwen */
+.trust{border-block:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.trust .wrap>div{padding:22px 18px;display:grid;gap:2px;border-inline-start:1px solid var(--line)}
+.trust .wrap>div:first-child{border-inline-start:0;padding-inline-start:0}
+.trust b{font-family:var(--font-display);font-size:1.15rem}
+html[lang="ar"] .trust b{font-family:var(--font-ar-display);font-size:1rem}
+.trust span{color:var(--muted);font-size:.92rem}
+@media (max-width:760px){.trust .wrap{grid-template-columns:1fr 1fr}.trust .wrap>div{border-inline-start:0;padding-inline:0;border-top:1px solid var(--line)}.trust .wrap>div:nth-child(-n+2){border-top:0}}
+
+/* Behandelingen als lijst */
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 40px}
+.titem{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.titem .ic{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.titem b{font-weight:600;font-size:1.05rem}
+.titem small{grid-column:2;color:var(--muted);font-size:.92rem;line-height:1.45}
+.titem .arr{grid-row:1 / span 2;grid-column:3;color:var(--accent);transition:transform .15s}
+html[dir="rtl"] .titem .arr{transform:scaleX(-1)}
+.titem:hover b{color:var(--accent)}
+.titem:hover .arr{transform:translateX(3px)}
+html[dir="rtl"] .titem:hover .arr{transform:scaleX(-1) translateX(3px)}
+
+/* Over-blok */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
+.portrait{aspect-ratio:4/5;border-radius:24px;background:var(--accent-soft);border:2px dashed var(--accent);display:grid;place-items:center;text-align:center;color:var(--accent);padding:24px;max-width:420px;width:100%}
+.portrait small{display:block;color:var(--muted);margin-top:6px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.checks li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d6f6b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
+.langtags{display:flex;gap:8px;flex-wrap:wrap}
+.langtags span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:500;background:var(--bg)}
+
+/* Tabellen en statussen */
+.tablebox{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96rem}
+th,td{padding:12px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.82rem;color:var(--muted);font-weight:600;background:var(--tint)}
+tbody tr:last-child td{border-bottom:0}
+td a{text-decoration:none;font-weight:500}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84em;background:var(--tint);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--ink)}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:var(--font-body)}
+html[lang="ar"] .pill{font-family:var(--font-ar)}
+.pill.yes{color:var(--yes);background:var(--yes-bg)}
+.pill.cond{color:var(--cond);background:var(--cond-bg)}
+.pill.no{color:var(--no);background:var(--no-bg)}
+.pill.pol{color:var(--pol);background:var(--pol-bg)}
+.cell-note{display:block;color:var(--muted);font-size:.82rem;margin-top:3px;line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+
+/* Pagina-kop binnenpagina's */
+.pagehead{background:var(--tint);padding-block:48px 44px;border-bottom:1px solid var(--line)}
+.pagehead .wrap{display:grid;gap:14px}
+.crumb{font-size:.9rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{text-decoration:none}
+.ph-row{display:flex;gap:18px;align-items:center}
+.ph-row .ic{width:60px;height:60px;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+
+/* Behandeling detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+@media (max-width:900px){.detail{grid-template-columns:1fr}}
+.blocks{display:grid;gap:16px;min-width:0}
+.block{border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:10px;background:var(--bg)}
+.block.calc{background:var(--tint);border-color:transparent}
+.block h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:1.08rem}
+.block ul{margin:0;padding-inline-start:1.2em;display:grid;gap:6px}
+aside.side{display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+@media (max-width:900px){aside.side{position:static}}
+.sidebox{background:var(--tint);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.sidebox h3{font-size:1rem}
+.sidebox ul{margin:0;padding-inline-start:1.1em;display:grid;gap:6px;font-size:.95rem}
+.sidebox.ask{background:var(--deep);color:var(--deep-ink)}
+.sidebox.ask a{color:var(--sand);font-weight:600}
+.prices div{display:flex;justify-content:space-between;gap:12px;padding-block:7px;border-bottom:1px dashed var(--line);font-size:.93rem}
+.prices div:last-child{border-bottom:0}
+.prices b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.small{font-size:.86rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:2px;min-width:0;max-width:48%}
+.pager a small{color:var(--muted)}
+.pager a b{color:var(--ink);font-weight:600}
+.pager a.next{text-align:end;margin-inline-start:auto}
+@media (max-width:520px){.pager a{max-width:100%;flex:1 1 100%}.pager a.next{margin-inline-start:0}}
+
+/* Vergoedingen */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.fact{padding:22px 24px;display:grid;gap:6px;border-inline-start:1px solid var(--line);min-width:0}
+.fact:first-child{border-inline-start:0}
+.fact .num{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+html[lang="ar"] .fact .num{font-family:var(--font-ar-display);font-size:1.35rem}
+.fact span{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.facts{grid-template-columns:1fr}.fact{border-inline-start:0;border-top:1px solid var(--line)}.fact:first-child{border-top:0}}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.cols2{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;border-top:2px solid var(--accent);padding-top:14px}
+.steps li::before{content:counter(s);font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:var(--accent)}
+.steps li p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:820px}
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:600;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.ccard{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+.ccard .ic{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.ccard p{color:var(--muted)}
+.where{display:grid;gap:0;border-top:1px solid var(--line)}
+.where div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.where div{grid-template-columns:1fr}}
+.urgent{border-radius:14px;padding:20px 22px;background:var(--cond-bg);color:var(--ink);display:grid;gap:6px}
+.urgent b{color:var(--cond)}
+
+.note{color:var(--muted);font-size:.9rem;max-width:80ch}
+
+/* CTA-band */
+.ctaband .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ctaband .btn{border-color:var(--sand);color:var(--deep);background:var(--sand)}
+
+/* Voet */
+footer{background:var(--deep);color:var(--deep-ink)}
+footer .wrap{padding-block:56px 28px;display:grid;gap:36px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+@media (max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.fcols{grid-template-columns:1fr}}
+.fcols h4{margin:0 0 12px;font-size:.95rem;font-family:var(--font-display);font-weight:600}
+html[lang="ar"] .fcols h4{font-family:var(--font-ar-display)}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem}
+.fcols a{color:var(--deep-ink);opacity:.82;text-decoration:none}
+.fcols a:hover{opacity:1;text-decoration:underline}
+.fcols p{opacity:.82;font-size:.94rem}
+footer .logo{color:var(--deep-ink)}
+footer .logo .w2{color:var(--deep-ink);opacity:.7}
+.fbottom{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<div class="topline"><div class="wrap">
+  <div class="tl-left" id="topline"></div>
+  <div class="langs" role="group" id="langs">
+    <button type="button" data-lang="nl" lang="nl" id="lang-nl">Nederlands</button>
+    <button type="button" data-lang="en" lang="en" id="lang-en">English</button>
+    <button type="button" data-lang="ar" lang="ar" id="lang-ar">العربية</button>
+  </div>
+</div></div>
+
+<header class="site">
+  <div class="wrap" style="position:relative">
+    <a class="logo" href="#home" id="logo" aria-label="Adel Mondzorg"></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ---------- Pictogrammen ---------- */
+const ICON = {
+  algemeen:'<path d="M8 4.5c-2.4 0-3.6 1.8-3.6 4.2 0 2.1.9 3.6 1.4 5.7.5 2.2.8 4.6 2.3 4.6 1.4 0 1.4-2.9 2.1-4.6.3-.9.8-1.3 1.8-1.3s1.5.4 1.8 1.3c.7 1.7.7 4.6 2.1 4.6 1.5 0 1.8-2.4 2.3-4.6.5-2.1 1.4-3.6 1.4-5.7 0-2.4-1.2-4.2-3.6-4.2-2 0-2.8 1-4 1s-2-1-4-1z"/>',
+  preventie:'<path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+  mondhygiene:'<path d="M4 20l9-9"/><path d="M13 11l2-2 4 4-2 2z"/><path d="M15 9l1.5-4M17 11l4-1.5"/>',
+  kinderen:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+  "kroon-brug":'<path d="M4 9l3 3 2.5-5L12 12l2.5-5L17 12l3-3-1.5 9h-13z"/>',
+  prothese:'<path d="M4 9c0 6 3.6 10 8 10s8-4 8-10"/><path d="M7 11.5v2M10 13v2.5M14 13v2.5M17 11.5v2"/>',
+  orthodontie:'<path d="M3 12h18"/><rect x="5" y="9.5" width="3" height="5" rx="1"/><rect x="10.5" y="9.5" width="3" height="5" rx="1"/><rect x="16" y="9.5" width="3" height="5" rx="1"/>',
+  kaakchirurgie:'<path d="M4 18L15 7l2 2L6 20z"/><path d="M15 7l3-3 2 2-3 3"/>',
+  bijzondere:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'
+};
+function icon(id,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[id]||ICON.algemeen)+'</svg>';}
+
+/* ---------- Tarieven (NZa 2026) ---------- */
+const PRICES = {
+  C001:[57.01,{nl:"Eerste bezoek (intake)",en:"First visit (intake)",ar:"الزيارة الأولى (التسجيل)"}],
+  C002:[28.51,{nl:"Periodieke controle",en:"Periodic check-up",ar:"الفحص الدوري"}],
+  X10:[21.00,{nl:"Kleine röntgenfoto",en:"Small X-ray",ar:"صورة أشعة صغيرة"}],
+  A10:[18.75,{nl:"Verdoving",en:"Local anaesthetic",ar:"تخدير موضعي"}],
+  V91:[60.01,{nl:"Vulling, 1 vlak",en:"Filling, 1 surface",ar:"حشوة، سطح واحد"}],
+  V92:[78.77,{nl:"Vulling, 2 vlakken",en:"Filling, 2 surfaces",ar:"حشوة، سطحان"}],
+  V93:[93.77,{nl:"Vulling, 3 vlakken",en:"Filling, 3 surfaces",ar:"حشوة، ثلاثة أسطح"}],
+  V94:[120.03,{nl:"Vulling, 4 of meer vlakken",en:"Filling, 4+ surfaces",ar:"حشوة، أربعة أسطح أو أكثر"}],
+  E13:[135.03,{nl:"Wortelkanaalbehandeling, 1 kanaal",en:"Root canal, 1 canal",ar:"علاج العصب، قناة واحدة"}],
+  E17:[315.07,{nl:"Wortelkanaalbehandeling, 4 of meer kanalen",en:"Root canal, 4+ canals",ar:"علاج العصب، أربع قنوات أو أكثر"}],
+  H11:[56.26,{nl:"Tand of kies trekken",en:"Tooth extraction",ar:"خلع سن"}],
+  M03:[16.82,{nl:"Gebitsreiniging, per 5 minuten",en:"Cleaning, per 5 minutes",ar:"تنظيف الأسنان، لكل 5 دقائق"}],
+  M40:[18.75,{nl:"Fluoridebehandeling",en:"Fluoride treatment",ar:"علاج بالفلورايد"}],
+  R24:[330.07,{nl:"Kroon op een eigen tand (excl. techniekkosten)",en:"Crown on own tooth (excl. lab costs)",ar:"تاج على سن طبيعي (دون تكاليف المختبر)"}],
+  P020:[225.05,{nl:"Volledig kunstgebit bovenkaak (excl. techniekkosten)",en:"Full denture, upper jaw (excl. lab costs)",ar:"طقم كامل للفك العلوي (دون تكاليف المختبر)"}],
+  P021:[300.07,{nl:"Volledig kunstgebit onderkaak (excl. techniekkosten)",en:"Full denture, lower jaw (excl. lab costs)",ar:"طقم كامل للفك السفلي (دون تكاليف المختبر)"}]
+};
+
+/* ---------- Categorieën ---------- */
+const CATS = [
+ {id:"algemeen", prices:["C001","C002","X10","A10","V91","V92","V93","E13","H11"],
+  nl:{t:"Algemene tandheelkunde",s:"Controles, foto's, vullingen, wortelkanalen en trekken.",
+   i:"Dit is de zorg die de meeste mensen kennen: de controle, röntgenfoto's, een vulling of een wortelkanaalbehandeling.",
+   b:[["yes","Kinderen tot 18 jaar",["Controle, consult en röntgenfoto's","Vullingen en verdoving","Wortelkanaalbehandeling","Tand of kies trekken","Alles zonder eigen risico"]],
+      ["no","Volwassenen (18+)",["Zit niet in de basisverzekering: ook de controle niet.","U betaalt zelf, of via een aanvullende tandartsverzekering.","Uitzondering: een ingreep door de kaakchirurg valt wel in de basis."]],
+      ["pol","Aanvullende verzekering",["Vergoedt meestal controles, vullingen en wortelkanaalbehandelingen.","Er geldt bijna altijd een maximumbedrag per jaar.","Geen eigen risico op de aanvullende verzekering."]]],
+   tips:["Ga minstens één keer per jaar op controle. Kleine problemen zijn goedkoper te behandelen.","Vraag bij een grotere behandeling eerst een begroting."]},
+  en:{t:"General dentistry",s:"Check-ups, X-rays, fillings, root canals and extractions.",
+   i:"This is the care most people know: the check-up, X-rays, a filling or a root canal treatment.",
+   b:[["yes","Children under 18",["Check-up, consultation and X-rays","Fillings and anaesthetic","Root canal treatment","Tooth extraction","All without a deductible"]],
+      ["no","Adults (18+)",["Not in the basic insurance, not even the check-up.","You pay yourself, or through supplementary dental insurance.","Exception: surgery by an oral surgeon is covered by the basic insurance."]],
+      ["pol","Supplementary insurance",["Usually covers check-ups, fillings and root canals.","There is almost always a maximum amount per year.","No deductible applies to supplementary insurance."]]],
+   tips:["Have a check-up at least once a year. Small problems are cheaper to treat.","Ask for a cost estimate before a larger treatment."]},
+  ar:{t:"طب الأسنان العام",s:"الفحوصات، الأشعة، الحشوات، علاج العصب والخلع.",
+   i:"هذه هي الرعاية التي يعرفها معظم الناس: الفحص الدوري، صور الأشعة، الحشوة أو علاج عصب السن.",
+   b:[["yes","الأطفال تحت 18 سنة",["الفحص والاستشارة وصور الأشعة","الحشوات والتخدير","علاج العصب","خلع السن","كل ذلك بدون مبلغ ذاتي"]],
+      ["no","البالغون (18+)",["غير مشمول في التأمين الأساسي، ولا حتى الفحص الدوري.","تدفع بنفسك أو عبر تأمين إضافي للأسنان.","استثناء: العملية عند جرّاح الفم والفك يغطيها التأمين الأساسي."]],
+      ["pol","التأمين الإضافي",["يغطي عادةً الفحوصات والحشوات وعلاج العصب.","يوجد دائمًا تقريبًا حد أقصى للمبلغ في السنة.","لا يوجد مبلغ ذاتي على التأمين الإضافي."]]],
+   tips:["افحص أسنانك مرة واحدة في السنة على الأقل؛ علاج المشكلات الصغيرة أرخص.","اطلب تقديرًا للتكلفة قبل أي علاج كبير."]}},
+
+ {id:"preventie", prices:["M40","M03","C002"],
+  nl:{t:"Preventie",s:"Fluoride, sealen en uitleg over poetsen en voeding.",
+   i:"Preventie houdt uw gebit gezond en voorkomt dure behandelingen later.",
+   b:[["yes","Kinderen tot 18 jaar",["Fluoridebehandeling twee keer per jaar, vanaf de blijvende tanden","Sealen: een beschermlaagje op de kiezen","Uitleg over poetsen en voeding","Wil de tandarts vaker behandelen dan gebruikelijk? Dan vraagt hij vooraf toestemming aan de verzekeraar."]],
+      ["no","Volwassenen (18+)",["Zit niet in de basisverzekering."]],
+      ["pol","Aanvullende verzekering",["Vergoedt preventie meestal samen met controles en gebitsreiniging."]]],
+   tips:["Poets twee keer per dag twee minuten met fluoridetandpasta.","Maak elke dag de ruimtes tussen uw tanden schoon met ragers of floss.","Beperk zoete dranken en tussendoortjes tot zeven eet- en drinkmomenten per dag."]},
+  en:{t:"Prevention",s:"Fluoride, sealants and advice on brushing and diet.",
+   i:"Prevention keeps your teeth healthy and avoids expensive treatment later.",
+   b:[["yes","Children under 18",["Fluoride treatment twice a year, from the permanent teeth","Sealants: a protective coating on the molars","Advice on brushing and diet","Does the dentist want to treat more often than usual? Then they ask the insurer for approval in advance."]],
+      ["no","Adults (18+)",["Not in the basic insurance."]],
+      ["pol","Supplementary insurance",["Usually covers prevention together with check-ups and cleaning."]]],
+   tips:["Brush twice a day for two minutes with fluoride toothpaste.","Clean between your teeth every day with interdental brushes or floss.","Limit sweet drinks and snacks to seven eating and drinking moments a day."]},
+  ar:{t:"الوقاية",s:"الفلورايد، طلاء الأضراس (sealen)، ونصائح التنظيف والتغذية.",
+   i:"الوقاية تحافظ على صحة أسنانك وتجنّبك علاجات مكلفة لاحقًا.",
+   b:[["yes","الأطفال تحت 18 سنة",["علاج بالفلورايد مرتين في السنة، ابتداءً من الأسنان الدائمة","طلاء الأضراس بطبقة واقية (sealen)","شرح طريقة تنظيف الأسنان والتغذية","إذا أراد الطبيب العلاج أكثر من المعتاد، يطلب موافقة مسبقة من شركة التأمين."]],
+      ["no","البالغون (18+)",["غير مشمول في التأمين الأساسي."]],
+      ["pol","التأمين الإضافي",["يغطي الوقاية عادةً مع الفحوصات وتنظيف الأسنان."]]],
+   tips:["نظّف أسنانك مرتين يوميًا لمدة دقيقتين بمعجون يحتوي على الفلورايد.","نظّف ما بين الأسنان يوميًا بالفرشاة الصغيرة أو الخيط.","لا تتجاوز سبع مرات أكل وشرب في اليوم، وقلّل المشروبات والوجبات الحلوة."]}},
+
+ {id:"mondhygiene", prices:["M03"],
+  nl:{t:"Mondhygiëne",s:"Gebitsreiniging, tandsteen verwijderen en tandvleesbehandeling.",
+   i:"De mondhygiënist reinigt uw gebit, verwijdert tandsteen en behandelt ontstoken tandvlees. U kunt zonder verwijzing naar een mondhygiënist.",
+   b:[["yes","Kinderen tot 18 jaar",["Tandsteen verwijderen en gebitsreiniging","Behandeling van het tandvlees","Meer dan 30 minuten reiniging per jaar? Daarvoor is vooraf toestemming nodig."]],
+      ["no","Volwassenen (18+)",["Zit niet in de basisverzekering."]],
+      ["pol","Aanvullende verzekering",["Vergoedt mondhygiëne meestal, vaak binnen hetzelfde jaarbedrag als de tandarts."]]],
+   tips:["Bloedend tandvlees is een signaal. Laat het controleren.","Gebitsreiniging wordt per 5 minuten gerekend: 20 minuten kost maximaal € 67,28, 30 minuten maximaal € 100,92."]},
+  en:{t:"Dental hygiene",s:"Cleaning, tartar removal and gum treatment.",
+   i:"The dental hygienist cleans your teeth, removes tartar and treats inflamed gums. You can see a dental hygienist without a referral.",
+   b:[["yes","Children under 18",["Tartar removal and cleaning","Gum treatment","More than 30 minutes of cleaning per year? This needs approval in advance."]],
+      ["no","Adults (18+)",["Not in the basic insurance."]],
+      ["pol","Supplementary insurance",["Usually covers dental hygiene, often within the same yearly amount as the dentist."]]],
+   tips:["Bleeding gums are a warning sign. Have them checked.","Cleaning is charged per 5 minutes: 20 minutes costs at most € 67.28, 30 minutes at most € 100.92."]},
+  ar:{t:"صحة الفم (أخصائي النظافة)",s:"تنظيف الأسنان، إزالة الجير وعلاج اللثة.",
+   i:"أخصائي صحة الفم (mondhygiënist) ينظّف أسنانك ويزيل الجير ويعالج التهاب اللثة. يمكنك الذهاب إليه بدون إحالة.",
+   b:[["yes","الأطفال تحت 18 سنة",["إزالة الجير وتنظيف الأسنان","علاج اللثة","أكثر من 30 دقيقة تنظيف في السنة؟ يلزم الحصول على موافقة مسبقة."]],
+      ["no","البالغون (18+)",["غير مشمول في التأمين الأساسي."]],
+      ["pol","التأمين الإضافي",["يغطي عادةً صحة الفم، وغالبًا ضمن نفس المبلغ السنوي لطبيب الأسنان."]]],
+   tips:["نزيف اللثة علامة تحذير، فاطلب فحصها.","يُحسب التنظيف لكل 5 دقائق: 20 دقيقة تكلّف بحد أقصى € 67,28، و30 دقيقة بحد أقصى € 100,92."]}},
+
+ {id:"kinderen", prices:["C002","M40","V91","M03"],
+  nl:{t:"Kinderen (tot 18 jaar)",s:"Bijna alle tandartszorg zit in de basisverzekering.",
+   i:"Kinderen tot 18 jaar zijn gratis meeverzekerd bij een ouder. De meeste tandartszorg valt in de basisverzekering en er is geen eigen risico.",
+   b:[["yes","Wel vergoed",["Controle (één keer per jaar, vaker als het nodig is), consult en röntgenfoto's","Tandsteen verwijderen, sealen en fluoride (twee keer per jaar vanaf de blijvende tanden)","Vullingen, verdoving en wortelkanaalbehandeling","Tandvleesbehandeling en behandeling van kaak- en kauwklachten","Chirurgische tandheelkundige hulp","Een uitneembaar kunstgebit"]],
+      ["no","Niet vergoed",["Beugel (behalve bij een zeer ernstige afwijking)","Kronen, bruggen en implantaten","Gedeeltelijke prothese","Bleken"]],
+      ["cond","Uitzondering: ontbrekende voortand",["Is een snij- of hoektand nooit aangelegd, of verloren door een ongeluk? Dan valt een implantaat met kroon wel in de basisverzekering.","De tand moet voor het 18e jaar ontbreken. Het implantaat moet voor het 23e jaar geplaatst zijn."]],
+      ["pol","Aanvullende verzekering",["Verwacht u een beugel? Kies op tijd een aanvullende verzekering met dekking voor orthodontie. Let op wachttijden."]]],
+   tips:["Ga met uw kind naar de tandarts vanaf het eerste tandje.","Bij 18 jaar verandert alles: denk op tijd aan een aanvullende tandartsverzekering."]},
+  en:{t:"Children (under 18)",s:"Almost all dental care is in the basic insurance.",
+   i:"Children under 18 are insured free of charge on a parent's policy. Most dental care is covered by the basic insurance and there is no deductible.",
+   b:[["yes","Covered",["Check-up (once a year, more often if needed), consultation and X-rays","Tartar removal, sealants and fluoride (twice a year from the permanent teeth)","Fillings, anaesthetic and root canal treatment","Gum treatment and treatment of jaw and chewing problems","Surgical dental care","A removable denture"]],
+      ["no","Not covered",["Braces (except for a very serious abnormality)","Crowns, bridges and implants","Partial denture","Whitening"]],
+      ["cond","Exception: missing front tooth",["Was an incisor or canine never formed, or lost in an accident? Then an implant with a crown is covered by the basic insurance.","The tooth must be missing before age 18. The implant must be placed before age 23."]],
+      ["pol","Supplementary insurance",["Expecting braces? Choose supplementary insurance with orthodontic cover in good time. Watch out for waiting periods."]]],
+   tips:["Take your child to the dentist from the first tooth.","At 18 everything changes: think about supplementary dental insurance in good time."]},
+  ar:{t:"الأطفال (تحت 18 سنة)",s:"معظم علاجات الأسنان ضمن التأمين الأساسي.",
+   i:"الأطفال تحت 18 سنة مؤمَّن عليهم مجانًا ضمن تأمين أحد الوالدين. معظم علاجات الأسنان يغطيها التأمين الأساسي ولا يوجد مبلغ ذاتي.",
+   b:[["yes","مغطّى",["الفحص (مرة في السنة، وأكثر عند الحاجة)، الاستشارة وصور الأشعة","إزالة الجير، طلاء الأضراس والفلورايد (مرتين في السنة ابتداءً من الأسنان الدائمة)","الحشوات والتخدير وعلاج العصب","علاج اللثة ومشكلات الفك والمضغ","العلاج الجراحي للأسنان","طقم أسنان متحرك"]],
+      ["no","غير مغطّى",["تقويم الأسنان (إلا في حالة تشوّه شديد جدًا)","التيجان والجسور والزرعات","الطقم الجزئي","التبييض"]],
+      ["cond","استثناء: فقدان سن أمامي",["إذا لم ينمُ قاطع أو ناب أصلًا، أو فُقد في حادث، فإن الزرعة مع التاج يغطيها التأمين الأساسي.","يجب أن يكون السن مفقودًا قبل سن 18، وأن تُركَّب الزرعة قبل سن 23."]],
+      ["pol","التأمين الإضافي",["هل تتوقع أن يحتاج طفلك إلى تقويم؟ اختر في الوقت المناسب تأمينًا إضافيًا يغطي التقويم، وانتبه لفترات الانتظار."]]],
+   tips:["خذ طفلك إلى طبيب الأسنان منذ ظهور أول سن.","عند بلوغ 18 سنة يتغير كل شيء، ففكّر مبكرًا في تأمين إضافي للأسنان."]}},
+
+ {id:"kroon-brug", prices:["R24","A10","X10"],
+  nl:{t:"Kroon- en brugwerk",s:"Kronen, bruggen en implantaten met een kroon.",
+   i:"Een kroon is een kap over een beschadigde tand. Een brug vervangt een ontbrekende tand en steunt op de tanden ernaast. Een tandtechnicus maakt ze in een laboratorium.",
+   b:[["no","Volwassenen (18+)",["Zit niet in de basisverzekering.","U betaalt zelf, of een deel via een aanvullende verzekering."]],
+      ["cond","Kinderen tot 18 jaar",["In principe niet vergoed.","Uitzondering: een snij- of hoektand die nooit is aangelegd of door een ongeluk verloren is. Dan valt een implantaat met kroon wel in de basis."]],
+      ["pol","Aanvullende verzekering",["Vergoedt kronen en bruggen vaak voor een deel, bijvoorbeeld een percentage tot een maximumbedrag.","Let op wachttijden: soms vergoedt de verzekering pas na 6 tot 12 maanden."]]],
+   tips:["Vraag een begroting waarin de techniekkosten staan. Die kunnen hoger zijn dan het tarief van de tandarts.","Leg de begroting voor aan uw verzekeraar voordat u begint."]},
+  en:{t:"Crowns and bridges",s:"Crowns, bridges and implants with a crown.",
+   i:"A crown is a cap over a damaged tooth. A bridge replaces a missing tooth and rests on the teeth next to it. A dental technician makes them in a lab.",
+   b:[["no","Adults (18+)",["Not in the basic insurance.","You pay yourself, or part through supplementary insurance."]],
+      ["cond","Children under 18",["Normally not covered.","Exception: an incisor or canine that was never formed or was lost in an accident. Then an implant with a crown is covered by the basic insurance."]],
+      ["pol","Supplementary insurance",["Often covers part of crowns and bridges, for example a percentage up to a maximum amount.","Watch out for waiting periods: sometimes cover starts only after 6 to 12 months."]]],
+   tips:["Ask for an estimate that includes lab costs. These can be higher than the dentist's fee.","Show the estimate to your insurer before you start."]},
+  ar:{t:"التيجان والجسور",s:"التيجان والجسور والزرعات مع التاج.",
+   i:"التاج غطاء يوضع على سن متضرر. الجسر يعوّض سنًا مفقودًا ويرتكز على الأسنان المجاورة. يصنعهما فنّي الأسنان في المختبر.",
+   b:[["no","البالغون (18+)",["غير مشمول في التأمين الأساسي.","تدفع بنفسك، أو يُعوَّض جزء منه عبر التأمين الإضافي."]],
+      ["cond","الأطفال تحت 18 سنة",["لا يُعوَّض في الأصل.","استثناء: قاطع أو ناب لم ينمُ أصلًا أو فُقد في حادث؛ عندها يغطي التأمين الأساسي الزرعة مع التاج."]],
+      ["pol","التأمين الإضافي",["يعوّض غالبًا جزءًا من التيجان والجسور، مثل نسبة مئوية حتى حد أقصى.","انتبه لفترات الانتظار: أحيانًا يبدأ التعويض بعد 6 إلى 12 شهرًا فقط."]]],
+   tips:["اطلب تقديرًا للتكلفة يشمل تكاليف المختبر، فقد تكون أعلى من أجر الطبيب.","اعرض التقدير على شركة التأمين قبل بدء العلاج."]}},
+
+ {id:"prothese", prices:["P020","P021"],
+  nl:{t:"Prothese (kunstgebit)",s:"Volledig kunstgebit, klikgebit en gedeeltelijke prothese.",
+   i:"Een prothese vervangt ontbrekende tanden. Hiervoor kunt u naar de tandarts of naar een tandprotheticus.",
+   b:[["cond","Volledig kunstgebit (18+)",["Zit in de basisverzekering.","De verzekeraar vergoedt 75%. U betaalt 25% eigen bijdrage.","Reparatie of opvullen (rebasen): 10% eigen bijdrage.","Uw eigen risico geldt ook."]],
+      ["cond","Klikgebit op implantaten (18+)",["Zit in de basisverzekering, met een eigen bijdrage van 10% (onderkaak) of 8% (bovenkaak).","De implantaten zelf alleen bij een zeer sterk geslonken tandeloze kaak, met toestemming vooraf."]],
+      ["no","Gedeeltelijke prothese (18+)",["Een plaatje of frame voor een paar tanden zit niet in de basis.","Een aanvullende verzekering vergoedt soms een deel."]],
+      ["yes","Kinderen tot 18 jaar",["Een uitneembaar kunstgebit is vergoed, zonder eigen risico.","Een gedeeltelijke prothese niet."]],
+      ["calc","Rekenvoorbeeld",["Een volledig kunstgebit kost € 1.400. De verzekeraar vergoedt 75%: € 1.050.","U betaalt 25% eigen bijdrage: € 350.","Heeft u dit jaar nog geen eigen risico gebruikt? Dan betaalt u daarnaast € 385 (2026). In totaal betaalt u dan € 735."]]],
+   tips:["Laat uw kunstgebit elk jaar controleren, ook als u geen eigen tanden meer heeft.","Vraag of de tandprotheticus een contract heeft met uw verzekeraar."]},
+  en:{t:"Dentures",s:"Full dentures, implant-retained dentures and partial dentures.",
+   i:"A denture replaces missing teeth. You can go to a dentist or to a denturist (tandprotheticus).",
+   b:[["cond","Full denture (18+)",["Covered by the basic insurance.","The insurer pays 75%. You pay a 25% personal contribution.","Repair or relining: 10% personal contribution.","Your deductible also applies."]],
+      ["cond","Implant-retained denture (18+)",["Covered by the basic insurance, with a personal contribution of 10% (lower jaw) or 8% (upper jaw).","The implants themselves only for a severely shrunken toothless jaw, with prior approval."]],
+      ["no","Partial denture (18+)",["A plate or frame for a few teeth is not in the basic insurance.","Supplementary insurance sometimes covers part."]],
+      ["yes","Children under 18",["A removable denture is covered, without a deductible.","A partial denture is not."]],
+      ["calc","Example calculation",["A full denture costs € 1,400. The insurer covers 75%: € 1,050.","You pay a 25% personal contribution: € 350.","Have you not used any of your deductible this year? Then you also pay € 385 (2026). In total you pay € 735."]]],
+   tips:["Have your denture checked every year, even if you have no natural teeth left.","Ask whether the denturist has a contract with your insurer."]},
+  ar:{t:"طقم الأسنان",s:"الطقم الكامل، الطقم المثبَّت على زرعات، والطقم الجزئي.",
+   i:"طقم الأسنان يعوّض الأسنان المفقودة. يمكنك الذهاب إلى طبيب الأسنان أو إلى أخصائي الأطقم (tandprotheticus).",
+   b:[["cond","الطقم الكامل (18+)",["يغطيه التأمين الأساسي.","تدفع شركة التأمين 75%، وتدفع أنت مساهمة شخصية 25%.","الإصلاح أو إعادة التبطين: مساهمة شخصية 10%.","ويُطبَّق المبلغ الذاتي أيضًا."]],
+      ["cond","الطقم المثبَّت على زرعات (18+)",["يغطيه التأمين الأساسي مع مساهمة شخصية 10% (الفك السفلي) أو 8% (الفك العلوي).","الزرعات نفسها فقط عند ضمور شديد في فك بلا أسنان، وبموافقة مسبقة."]],
+      ["no","الطقم الجزئي (18+)",["الصفيحة أو الإطار لعدد قليل من الأسنان غير مشمول في التأمين الأساسي.","قد يعوّض التأمين الإضافي جزءًا منه."]],
+      ["yes","الأطفال تحت 18 سنة",["الطقم المتحرك مغطّى، بدون مبلغ ذاتي.","الطقم الجزئي غير مغطّى."]],
+      ["calc","مثال حسابي",["يكلّف الطقم الكامل € 1.400، ويعوّض التأمين 75%: أي € 1.050.","تدفع مساهمة شخصية 25%: أي € 350.","إذا لم تستخدم مبلغك الذاتي هذا العام، تدفع إضافةً إلى ذلك € 385 (2026). المجموع في هذه الحالة € 735."]]],
+   tips:["افحص طقمك كل سنة، حتى لو لم تبقَ لديك أسنان طبيعية.","اسأل إن كان لأخصائي الأطقم عقد مع شركة تأمينك."]}},
+
+ {id:"orthodontie", prices:[],
+  nl:{t:"Orthodontie (beugel)",s:"Beugels voor kinderen en volwassenen.",
+   i:"Een beugel zet tanden recht of corrigeert de stand van de kaken. De orthodontist of tandarts maakt eerst een behandelplan.",
+   b:[["cond","Basisverzekering",["Alleen bij een zeer ernstige groei- of ontwikkelingsstoornis, waarbij ook andere specialisten betrokken zijn.","In alle andere gevallen niet vergoed, ook niet voor kinderen."]],
+      ["pol","Aanvullende verzekering",["Vergoedt vaak een deel van de beugel, met een maximumbedrag.","Soms geldt een wachttijd of alleen dekking tot een bepaalde leeftijd. Sluit de verzekering dus op tijd af."]]],
+   tips:["Vraag vooraf het behandelplan en een begroting.","Check of het maximum per jaar of voor de hele behandeling geldt."]},
+  en:{t:"Orthodontics (braces)",s:"Braces for children and adults.",
+   i:"Braces straighten teeth or correct the position of the jaws. The orthodontist or dentist first makes a treatment plan.",
+   b:[["cond","Basic insurance",["Only for a very serious growth or developmental disorder, where other specialists are also involved.","In all other cases not covered, also not for children."]],
+      ["pol","Supplementary insurance",["Often covers part of the braces, up to a maximum amount.","Sometimes there is a waiting period or cover only up to a certain age. So take out the insurance in good time."]]],
+   tips:["Ask for the treatment plan and an estimate in advance.","Check whether the maximum applies per year or to the whole treatment."]},
+  ar:{t:"تقويم الأسنان",s:"تقويم الأسنان للأطفال والبالغين.",
+   i:"التقويم يقوّم الأسنان أو يصحّح وضع الفكّين. يضع أخصائي التقويم أو طبيب الأسنان خطة علاج أولًا.",
+   b:[["cond","التأمين الأساسي",["فقط في حالة اضطراب شديد جدًا في النمو أو التطور، بمشاركة أخصائيين آخرين.","في جميع الحالات الأخرى لا يُعوَّض، حتى للأطفال."]],
+      ["pol","التأمين الإضافي",["يعوّض غالبًا جزءًا من التقويم حتى حد أقصى.","أحيانًا توجد فترة انتظار أو تغطية حتى عمر معيّن فقط، لذا اشترك في التأمين مبكرًا."]]],
+   tips:["اطلب خطة العلاج وتقدير التكلفة مسبقًا.","تحقّق إن كان الحد الأقصى سنويًا أو للعلاج كاملًا."]}},
+
+ {id:"kaakchirurgie", prices:["H11","X10"],
+  nl:{t:"Kaakchirurgie",s:"Ingrepen door de kaakchirurg, zoals lastige verstandskiezen.",
+   i:"De kaakchirurg behandelt bijvoorbeeld moeilijke verstandskiezen, afwijkingen van de kaak en ontstekingen. U heeft een verwijzing nodig van uw tandarts of huisarts.",
+   b:[["yes","Basisverzekering, alle leeftijden",["Chirurgische tandheelkundige zorg door een kaakchirurg is vergoed, inclusief de röntgenfoto's die daarbij horen.","Vanaf 18 jaar betaalt u eigen risico."]],
+      ["cond","Implantaten",["Alleen vergoed in bijzondere situaties, zoals een zeer sterk geslonken tandeloze kaak. Vooraf is toestemming nodig."]]],
+   tips:["Neem de verwijzing en recente foto's mee naar de kaakchirurg.","Plan grotere ingrepen zo dat ze in één kalenderjaar vallen; dan betaalt u maar één keer eigen risico."]},
+  en:{t:"Oral surgery",s:"Procedures by an oral surgeon, such as difficult wisdom teeth.",
+   i:"The oral surgeon treats, for example, difficult wisdom teeth, jaw abnormalities and infections. You need a referral from your dentist or GP.",
+   b:[["yes","Basic insurance, all ages",["Surgical dental care by an oral surgeon is covered, including the related X-rays.","From age 18 you pay your deductible."]],
+      ["cond","Implants",["Only covered in special situations, such as a severely shrunken toothless jaw. Prior approval is needed."]]],
+   tips:["Bring the referral and recent X-rays to the oral surgeon.","Plan larger procedures within one calendar year, so you pay the deductible only once."]},
+  ar:{t:"جراحة الفم والفك",s:"عمليات عند جرّاح الفم والفك، مثل أضراس العقل الصعبة.",
+   i:"يعالج جرّاح الفم والفك مثلًا أضراس العقل الصعبة وتشوّهات الفك والالتهابات. تحتاج إلى إحالة من طبيب الأسنان أو طبيب العائلة.",
+   b:[["yes","التأمين الأساسي، لكل الأعمار",["العلاج الجراحي عند جرّاح الفم والفك مغطّى، مع صور الأشعة المرتبطة به.","من سن 18 تدفع المبلغ الذاتي."]],
+      ["cond","الزرعات",["تُعوَّض فقط في حالات خاصة، مثل ضمور شديد في فك بلا أسنان، وتلزم موافقة مسبقة."]]],
+   tips:["أحضر الإحالة وصور الأشعة الحديثة إلى الجرّاح.","خطّط للعمليات الكبيرة في سنة تقويمية واحدة، فتدفع المبلغ الذاتي مرة واحدة فقط."]}},
+
+ {id:"bijzondere", prices:[],
+  nl:{t:"Bijzondere tandheelkunde",s:"Mondzorg bij een aandoening of ernstige afwijking.",
+   i:"Soms is gewone tandartszorg niet genoeg. Bijvoorbeeld bij een ernstige ontwikkelingsstoornis, een lichamelijke of verstandelijke beperking, of extreme angst voor de tandarts.",
+   b:[["cond","Basisverzekering, alle leeftijden",["Een ernstige groei- of ontwikkelingsstoornis van gebit of kaak, zoals veel ontbrekende tanden of een schisis.","Een lichamelijke of geestelijke aandoening waardoor u zonder extra zorg uw gebit niet goed kunt verzorgen, bijvoorbeeld epilepsie, een bewegingsstoornis of extreme angst.","Een medische behandeling die alleen goed lukt met tandheelkundige zorg, bijvoorbeeld bij bestraling.","Vooraf is toestemming van de verzekeraar nodig. Soms geldt een eigen bijdrage. Vanaf 18 jaar betaalt u eigen risico."]]],
+   tips:["Uw tandarts vraagt de toestemming bij de verzekeraar aan.","Er zijn centra voor bijzondere tandheelkunde, vaak bij een ziekenhuis."]},
+  en:{t:"Special dental care",s:"Dental care with a medical condition or serious abnormality.",
+   i:"Sometimes regular dental care is not enough. For example with a serious developmental disorder, a physical or intellectual disability, or extreme fear of the dentist.",
+   b:[["cond","Basic insurance, all ages",["A serious growth or developmental disorder of the teeth or jaw, such as many missing teeth or a cleft.","A physical or mental condition that means you cannot care for your teeth without extra help, for example epilepsy, a movement disorder or extreme anxiety.","A medical treatment that only works well with dental care, for example radiotherapy.","Prior approval from the insurer is needed. Sometimes a personal contribution applies. From 18 you pay your deductible."]]],
+   tips:["Your dentist requests approval from the insurer.","There are centres for special dental care, often at a hospital."]},
+  ar:{t:"رعاية الأسنان الخاصة",s:"رعاية الأسنان عند وجود مرض أو تشوّه شديد.",
+   i:"أحيانًا لا تكفي رعاية الأسنان العادية، مثلًا عند اضطراب نمو شديد، أو إعاقة جسدية أو ذهنية، أو خوف شديد من طبيب الأسنان.",
+   b:[["cond","التأمين الأساسي، لكل الأعمار",["اضطراب شديد في نمو الأسنان أو الفك، مثل فقدان عدد كبير من الأسنان أو الشفة المشقوقة.","حالة جسدية أو نفسية تمنعك من العناية بأسنانك دون مساعدة إضافية، مثل الصرع أو اضطراب الحركة أو القلق الشديد.","علاج طبي لا ينجح جيدًا إلا مع رعاية الأسنان، مثل العلاج الإشعاعي.","تلزم موافقة مسبقة من شركة التأمين. أحيانًا توجد مساهمة شخصية. من سن 18 تدفع المبلغ الذاتي."]]],
+   tips:["يطلب طبيب الأسنان الموافقة من شركة التأمين.","توجد مراكز لرعاية الأسنان الخاصة، غالبًا في المستشفيات."]}}
+];
+
+/* ---------- Dekkingstabel ---------- */
+const MATRIX = [
+ [{nl:"Controle en consult",en:"Check-up and consultation",ar:"الفحص والاستشارة"},"yes","no","pol","algemeen"],
+ [{nl:"Gebitsreiniging en tandsteen",en:"Cleaning and tartar removal",ar:"تنظيف الأسنان وإزالة الجير"},"yes","no","pol","mondhygiene"],
+ [{nl:"Fluoride en sealen",en:"Fluoride and sealants",ar:"الفلورايد وطلاء الأضراس"},"yes","no","pol","preventie"],
+ [{nl:"Vullingen en wortelkanaal",en:"Fillings and root canals",ar:"الحشوات وعلاج العصب"},"yes","no","pol","algemeen"],
+ [{nl:"Kronen en bruggen",en:"Crowns and bridges",ar:"التيجان والجسور"},["cond",{nl:"alleen ontbrekende voortand",en:"only a missing front tooth",ar:"فقط عند فقدان سن أمامي"}],"no","pol","kroon-brug"],
+ [{nl:"Volledig kunstgebit",en:"Full denture",ar:"الطقم الكامل"},"yes",["cond",{nl:"25% eigen bijdrage",en:"25% personal contribution",ar:"مساهمة شخصية 25%"}],"pol","prothese"],
+ [{nl:"Klikgebit op implantaten",en:"Implant-retained denture",ar:"الطقم المثبَّت على زرعات"},"cond",["cond",{nl:"8–10% eigen bijdrage",en:"8–10% personal contribution",ar:"مساهمة شخصية 8–10%"}],"pol","prothese"],
+ [{nl:"Gedeeltelijke prothese",en:"Partial denture",ar:"الطقم الجزئي"},"no","no","pol","prothese"],
+ [{nl:"Beugel",en:"Braces",ar:"تقويم الأسنان"},["cond",{nl:"alleen zeer ernstige afwijking",en:"only very serious abnormality",ar:"فقط عند تشوّه شديد جدًا"}],"cond","pol","orthodontie"],
+ [{nl:"Kaakchirurgie",en:"Oral surgery",ar:"جراحة الفم والفك"},"yes",["yes",{nl:"eigen risico geldt",en:"deductible applies",ar:"يُطبَّق المبلغ الذاتي"}],"no","kaakchirurgie"],
+ [{nl:"Bijzondere tandheelkunde",en:"Special dental care",ar:"رعاية الأسنان الخاصة"},"cond","cond","no","bijzondere"],
+ [{nl:"Bleken",en:"Whitening",ar:"التبييض"},"no","no","no","algemeen"]
+];
+
+/* ---------- Verzekering ---------- */
+const VERZ = {
+ nl:[["Eigen risico",["Iedereen vanaf 18 jaar heeft een verplicht eigen risico: € 385 in 2026 en € 400 in 2027.","Het geldt voor tandzorg uit de basisverzekering: kunstgebit, kaakchirurgie en bijzondere tandheelkunde.","Het geldt niet voor kinderen en niet voor de aanvullende verzekering."]],
+     ["Eigen bijdrage",["Naast het eigen risico betaalt u voor sommige zorg een vast percentage zelf: 25% voor een volledig kunstgebit, 10% of 8% voor een klikgebit.","De eigen bijdrage betaalt u ook als uw eigen risico al op is."]],
+     ["Aanvullende tandartsverzekering",["U kiest meestal uit meerdere niveaus, met een hoger maximumbedrag per jaar.","Kijk naar: het maximum per jaar, het percentage per behandeling, wachttijden en of er een gebitskeuring nodig is.","De aanvullende verzekering kunt u bij een andere verzekeraar afsluiten dan uw basisverzekering."]],
+     ["Overstappen",["U kunt elk jaar per 1 januari overstappen.","Zeg uw verzekering uiterlijk 31 december op.","Sluit de nieuwe verzekering uiterlijk 31 januari af; die geldt dan met terugwerkende kracht vanaf 1 januari."]],
+     ["Gecontracteerde zorg",["Gaat u naar een tandarts zonder contract met uw verzekeraar? Bij een budgetpolis krijgt u dan soms minder vergoed, bijvoorbeeld 70% van het tarief."]]],
+ en:[["Deductible (eigen risico)",["Everyone aged 18 or over has a compulsory deductible: € 385 in 2026 and € 400 in 2027.","It applies to dental care from the basic insurance: dentures, oral surgery and special dental care.","It does not apply to children or to supplementary insurance."]],
+     ["Personal contribution (eigen bijdrage)",["On top of the deductible, you pay a fixed percentage yourself for some care: 25% for a full denture, 10% or 8% for an implant-retained denture.","You also pay the personal contribution when your deductible has been used up."]],
+     ["Supplementary dental insurance",["You usually choose from several levels, with a higher maximum amount per year.","Check: the yearly maximum, the percentage per treatment, waiting periods, and whether a dental check is required.","You can take out supplementary insurance with a different insurer than your basic insurance."]],
+     ["Switching insurer",["You can switch every year on 1 January.","Cancel your insurance by 31 December at the latest.","Take out the new insurance by 31 January at the latest; it then applies retroactively from 1 January."]],
+     ["Contracted care",["Do you go to a dentist without a contract with your insurer? With a budget policy you may then get less back, for example 70% of the rate."]]],
+ ar:[["المبلغ الذاتي (eigen risico)",["كل شخص من سن 18 لديه مبلغ ذاتي إلزامي: € 385 في 2026 و€ 400 في 2027.","يُطبَّق على علاج الأسنان ضمن التأمين الأساسي: طقم الأسنان، جراحة الفم والفك، ورعاية الأسنان الخاصة.","لا يُطبَّق على الأطفال ولا على التأمين الإضافي."]],
+     ["المساهمة الشخصية (eigen bijdrage)",["بالإضافة إلى المبلغ الذاتي، تدفع نسبة ثابتة لبعض العلاجات: 25% للطقم الكامل، و10% أو 8% للطقم المثبَّت على زرعات.","تدفع المساهمة الشخصية حتى بعد نفاد المبلغ الذاتي."]],
+     ["التأمين الإضافي للأسنان",["تختار عادةً من عدة مستويات، وكل مستوى أعلى له حد أقصى سنوي أكبر.","انتبه إلى: الحد الأقصى السنوي، والنسبة لكل علاج، وفترات الانتظار، وهل يلزم فحص للأسنان قبل القبول.","يمكنك الاشتراك في التأمين الإضافي لدى شركة غير شركة تأمينك الأساسي."]],
+     ["تغيير شركة التأمين",["يمكنك التغيير كل سنة في 1 يناير.","ألغِ تأمينك في موعد أقصاه 31 ديسمبر.","اشترك في التأمين الجديد في موعد أقصاه 31 يناير، فيسري بأثر رجعي من 1 يناير."]],
+     ["الرعاية المتعاقَد عليها",["إذا ذهبت إلى طبيب أسنان ليس له عقد مع شركة تأمينك، فقد يُعوَّض لك أقل مع البوليصة الاقتصادية، مثل 70% من السعر."]]]
+};
+
+/* ---------- Vragen ---------- */
+const FAQ = {
+ nl:[["Betaal ik eigen risico voor een controle?","Nee. Voor volwassenen zit de controle niet in de basisverzekering. U betaalt hem zelf of via een aanvullende verzekering. Eigen risico geldt alleen voor zorg uit de basisverzekering."],
+     ["Mijn kind wordt 18. Wat verandert er?","Vanaf 18 jaar betaalt uw kind zelf premie, heeft het een eigen risico en valt de meeste tandartszorg buiten de basisverzekering. Een aanvullende tandartsverzekering is dan vaak verstandig."],
+     ["Wanneer krijg ik een begroting?","Als een behandeling meer dan € 250 kost, moet de tandarts u vooraf een schriftelijke begroting geven. U mag er altijd om vragen, ook bij lagere bedragen."],
+     ["Kan ik zonder verwijzing naar de mondhygiënist?","Ja. U kunt direct een afspraak maken bij een mondhygiënist."],
+     ["Waarom staan er codes op mijn rekening?","Elke behandeling heeft een code van de NZa, zoals C002 voor een controle. Zo kunt u de rekening vergelijken met de begroting en met de maximumtarieven."],
+     ["Wordt tanden bleken vergoed?","Nee, bleken is een cosmetische behandeling. De basisverzekering vergoedt het niet en aanvullende verzekeringen meestal ook niet."],
+     ["Ik heb geen aanvullende verzekering. Wat nu?","U betaalt de behandeling zelf. Vraag vooraf een begroting en bespreek of de behandeling in delen kan. U kunt per 1 januari alsnog een aanvullende verzekering afsluiten; let dan op wachttijden."]],
+ en:[["Do I pay my deductible for a check-up?","No. For adults the check-up is not in the basic insurance. You pay it yourself or through supplementary insurance. The deductible only applies to care from the basic insurance."],
+     ["My child is turning 18. What changes?","From 18, your child pays their own premium, has a deductible, and most dental care is no longer in the basic insurance. Supplementary dental insurance is often a good idea."],
+     ["When do I get a cost estimate?","If a treatment costs more than € 250, the dentist must give you a written estimate in advance. You can always ask for one, also for smaller amounts."],
+     ["Can I see a dental hygienist without a referral?","Yes. You can make an appointment with a dental hygienist directly."],
+     ["Why are there codes on my bill?","Every treatment has an NZa code, such as C002 for a check-up. This lets you compare the bill with the estimate and the maximum rates."],
+     ["Is teeth whitening covered?","No, whitening is cosmetic. The basic insurance does not cover it and supplementary insurance usually does not either."],
+     ["I have no supplementary insurance. What now?","You pay for the treatment yourself. Ask for an estimate in advance and discuss whether the treatment can be done in stages. You can still take out supplementary insurance from 1 January; watch out for waiting periods."]],
+ ar:[["هل أدفع المبلغ الذاتي عند الفحص الدوري؟","لا. الفحص الدوري للبالغين غير مشمول في التأمين الأساسي، فتدفعه بنفسك أو عبر التأمين الإضافي. المبلغ الذاتي يُطبَّق فقط على الرعاية ضمن التأمين الأساسي."],
+     ["سيبلغ طفلي 18 سنة. ماذا يتغير؟","من سن 18 يدفع طفلك قسط التأمين بنفسه، ويكون عليه مبلغ ذاتي، ومعظم علاجات الأسنان لا يغطيها التأمين الأساسي. لذلك يكون التأمين الإضافي للأسنان غالبًا خيارًا حكيمًا."],
+     ["متى أحصل على تقدير للتكلفة؟","إذا كانت تكلفة العلاج أكثر من € 250، يجب على الطبيب أن يعطيك تقديرًا مكتوبًا مسبقًا. ويمكنك دائمًا أن تطلبه حتى للمبالغ الأصغر."],
+     ["هل يمكنني الذهاب إلى أخصائي صحة الفم بدون إحالة؟","نعم، يمكنك حجز موعد مباشرةً."],
+     ["لماذا توجد رموز على فاتورتي؟","لكل علاج رمز من هيئة NZa، مثل C002 للفحص الدوري. هكذا يمكنك مقارنة الفاتورة بتقدير التكلفة وبالأسعار القصوى."],
+     ["هل يُعوَّض تبييض الأسنان؟","لا، التبييض علاج تجميلي. لا يغطيه التأمين الأساسي، وغالبًا لا يغطيه التأمين الإضافي أيضًا."],
+     ["ليس لدي تأمين إضافي. ماذا أفعل؟","تدفع ثمن العلاج بنفسك. اطلب تقديرًا مسبقًا للتكلفة واسأل إن كان العلاج ممكنًا على مراحل. يمكنك الاشتراك في تأمين إضافي ابتداءً من 1 يناير، مع الانتباه لفترات الانتظار."]]
+};
+
+const LINKS = [
+ ["https://www.rijksoverheid.nl/vraag-en-antwoord/zorgverzekering/krijg-ik-tandartskosten-vergoed","Rijksoverheid: tandartskosten"],
+ ["https://www.rijksoverheid.nl/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering","Rijksoverheid: eigen risico"],
+ ["https://www.zorginstituutnederland.nl","Zorginstituut Nederland"],
+ ["https://www.nza.nl","Nederlandse Zorgautoriteit (NZa)"]
+];
+
+/* ---------- Logo ---------- */
+function logoHTML(){
+  return '<span class="wm" dir="ltr" lang="nl"><span class="wm-t"><b>adel</b><span>mondzorg</span></span>'
+   + '<svg class="wm-smile" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2.5C30 11 70 11 98 2.5" fill="none" stroke="var(--sand)" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>';
+}
+
+/* ---------- Teksten ---------- */
+const UI = {
+ nl:{
+  logo1:"Adel", logo2:"Mondzorg",
+  langLabel:"Taal", menuBtn:"Menu",
+  nav:{behandelingen:"Behandelingen",vergoedingen:"Vergoedingen",over:"Over Adel",vragen:"Vragen",contact:"Contact"},
+  topline:["BIG-geregistreerd tandarts","Spreekt Nederlands, English en العربية"],
+  heroKicker:"Tandarts Adel",
+  talkTitle:"Uitleg in uw eigen taal",
+  talkText:"Een behandeling of een rekening van de tandarts is niet altijd makkelijk te begrijpen. Adel legt het uit in het Nederlands, Engels of Arabisch, zodat u weet waar u aan toe bent.",
+  heroTitle:"Goede mondzorg, uitgelegd in uw eigen taal",
+  heroLead:"Adel al Neema is algemeen tandarts met extra ervaring in chirurgische ingrepen, zoals het trekken van tanden en kiezen. Op deze site leest u ook wat uw zorgverzekering vergoedt.",
+  heroBtn1:"Bekijk behandelingen", heroBtn2:"Contact",
+  chip1:["BIG","geregistreerd"], chip2:["3","talen"],
+  trust:[["BIG-geregistreerd","Ingeschreven als tandarts"],["Algemeen tandarts","Van controle tot kroon"],["Chirurgie","Extracties en verstandskiezen"],["Nederlands · English · العربية","Uitleg in uw taal"]],
+  treatKicker:"Behandelingen",
+  treatTitle:"Waarmee kan Adel u helpen?",
+  treatLead:"Kies een behandeling. Per onderwerp leest u wat het is, wat de verzekering vergoedt en wat het ongeveer kost.",
+  matrixKicker:"Vergoedingen",
+  matrixTitle:"Wat vergoedt uw verzekering?",
+  matrixLead:"Kinderen tot 18 krijgen de meeste tandartszorg vergoed uit de basisverzekering. Voor volwassenen is dat beperkt.",
+  colTreat:"Behandeling", colKids:"Basis · tot 18", colAdults:"Basis · 18+", colExtra:"Aanvullende verzekering",
+  st:{yes:"Vergoed",cond:"Onder voorwaarden",no:"Niet vergoed",pol:"Hangt af van polis"},
+  moreVerg:"Alles over vergoedingen",
+  aboutKicker:"Over Adel",
+  aboutTitle:"Een tandarts die de tijd neemt om uit te leggen",
+  aboutShort:"Adel al Neema is sinds 1994 tandarts. Hij werkt als zelfstandig tandarts in verschillende praktijken en spreekt Nederlands, Engels en Arabisch.",
+  aboutBtn:"Meer over Adel",
+  portrait:"Foto van Adel", portraitSub:"Plaats hier een portretfoto",
+  faqKicker:"Vragen", faqTitle:"Veelgestelde vragen", faqAll:"Alle vragen",
+  ctaTitle:"Een afspraak maken of een vraag stellen?", ctaBtn:"Neem contact op",
+  back:"Behandelingen", home:"Home", prev:"Vorige", next:"Volgende",
+  priceTitle:"Wat kost het?", priceNote:"Maximumtarieven 2026 van de NZa. Techniekkosten (laboratorium) komen er soms bij.",
+  tipsTitle:"Tips van Adel",
+  askTitle:"Vragen over deze behandeling?", askText:"Adel legt het graag uit, in het Nederlands, Engels of Arabisch.", askLink:"Neem contact op",
+  disclaimer:"Deze informatie is algemeen en geldt voor 2026, met de bekende wijzigingen voor 2027. Wat u precies vergoed krijgt, staat in de voorwaarden van uw eigen zorgverzekering.",
+  vergTitle:"Vergoedingen",
+  vergLead:"Hoe mondzorg in Nederland verzekerd is: de basisverzekering, het eigen risico, de aanvullende verzekering en de tarieven.",
+  facts:[["0–17 jaar","De meeste tandartszorg zit in de basisverzekering. Geen eigen risico."],["18+","Alleen kunstgebit, kaakchirurgie en bijzondere zorg zitten in de basis."],["€ 385","Eigen risico in 2026. In 2027 wordt dat € 400."]],
+  stepsTitle:"Zo gaat het bij een grotere behandeling",
+  steps:[["Onderzoek","De tandarts bekijkt uw gebit en legt uit welke behandeling nodig is."],["Begroting","Kost de behandeling meer dan € 250? Dan krijgt u eerst een schriftelijke begroting."],["Check uw polis","Kijk wat uw verzekering vergoedt. Soms is vooraf toestemming nodig."],["Behandeling","Daarna volgt de rekening, met een code per behandeling."]],
+  insTitle:"Verzekering en eigen risico",
+  tarTitle:"Tarieven",
+  tarLead:"De Nederlandse Zorgautoriteit (NZa) bepaalt voor de meeste behandelingen een maximumprijs. Elke behandeling heeft een code, die u op uw rekening terugziet.",
+  tarPoints:["Een tandarts mag niet meer rekenen dan het maximumtarief.","Kost een behandeling meer dan € 250? Dan krijgt u vooraf een schriftelijke begroting.","Voor kronen, bruggen en kunstgebitten komen er techniekkosten bij. Daarvoor geldt geen maximumtarief.","Cosmetische behandelingen, zoals bleken, hebben een vrij tarief."],
+  colCode:"Code", colDesc:"Behandeling", colPrice:"Max. tarief 2026",
+  tarFoot:"Bedragen per 1 januari 2026. De NZa past de tarieven elk jaar aan.",
+  overTitle:"Over Adel",
+  overLead:"Adel al Neema · algemeen tandarts sinds 1994, met een voorliefde voor chirurgische ingrepen.",
+  overText:[
+   "Adel al Neema studeerde in 1994 af als tandarts en staat ingeschreven in het BIG-register. Als algemeen tandarts doet hij het brede werk: controles, vullingen, wortelkanaalbehandelingen, kronen en protheses.",
+   "Hij heeft een bijzondere affiniteit met chirurgische ingrepen, zoals het trekken van tanden en kiezen. Een ingreep voelt voor veel mensen spannend. Adel neemt de tijd om vooraf rustig uit te leggen wat er gaat gebeuren.",
+   "Adel werkt als zelfstandig tandarts (zzp) in verschillende tandartspraktijken. Hij spreekt Nederlands, Engels en Arabisch, zodat u uitleg over uw behandeling en de vergoeding krijgt in de taal die u het beste begrijpt."],
+  overChecks:["BIG-geregistreerd tandarts","Algemene tandheelkunde voor kinderen en volwassenen","Ervaring met extracties en andere chirurgische ingrepen","Uitleg in het Nederlands, Engels en Arabisch"],
+  bigTitle:"BIG-registratie", bigText:"BIG-nummer: 29933877402. U kunt de registratie zelf controleren in het BIG-register.", bigLink:"Naar het BIG-register",
+  langsTitle:"Talen",
+  whereTitle:"Waar werkt Adel?",
+  whereLead:"Adel werkt op vaste dagen in verschillende praktijken. Een afspraak maakt u via de praktijk.",
+  whereRows:[["[Naam praktijk]","[Plaats]","[Dagen]"],["[Naam praktijk]","[Plaats]","[Dagen]"]],
+  contactTitle:"Contact",
+  contactLead:"Heeft u een vraag of wilt u een afspraak bij Adel? Neem contact op via de praktijk of stuur een e-mail.",
+  cAppt:["Afspraak maken","Een afspraak maakt u via de praktijk waar Adel werkt. Zie het overzicht hieronder."],
+  cMail:["E-mail","[e-mailadres]"],
+  cPhone:["Telefoon","[telefoonnummer]"],
+  urgentTitle:"Spoed buiten werktijden?",
+  urgentText:"Bel eerst uw eigen tandartspraktijk. Buiten openingstijden hoort u op het antwoordapparaat welke tandarts dienst heeft.",
+  answerLang:"U kunt ons schrijven in het Nederlands, Engels of Arabisch.",
+  vqTitle:"Veelgestelde vragen",
+  fAbout:"Adel al Neema is BIG-geregistreerd algemeen tandarts en werkt als zzp'er in verschillende praktijken.",
+  fTreat:"Behandelingen", fInfo:"Informatie", fContact:"Contact", fSources:"Officiële informatie",
+  fCopy:"Adel Mondzorg", fNote:"Informatie over vergoedingen is algemeen. Uw polis is leidend."
+ },
+ en:{
+  logo1:"Adel", logo2:"Mondzorg",
+  langLabel:"Language", menuBtn:"Menu",
+  nav:{behandelingen:"Treatments",vergoedingen:"Reimbursements",over:"About Adel",vragen:"Questions",contact:"Contact"},
+  topline:["BIG-registered dentist","Speaks Dutch, English and Arabic"],
+  heroKicker:"Dentist Adel",
+  talkTitle:"Explanation in your own language",
+  talkText:"A treatment or a dental bill is not always easy to understand. Adel explains it in Dutch, English or Arabic, so you know where you stand.",
+  heroTitle:"Good dental care, explained in your own language",
+  heroLead:"Adel al Neema is a general dentist with extra experience in surgical procedures, such as tooth extractions. On this site you can also read what your health insurance covers.",
+  heroBtn1:"View treatments", heroBtn2:"Contact",
+  chip1:["BIG","registered"], chip2:["3","languages"],
+  trust:[["BIG-registered","Registered as a dentist"],["General dentist","From check-up to crown"],["Surgery","Extractions and wisdom teeth"],["Nederlands · English · العربية","Explanation in your language"]],
+  treatKicker:"Treatments",
+  treatTitle:"How can Adel help you?",
+  treatLead:"Choose a treatment. For each topic you can read what it is, what insurance covers and roughly what it costs.",
+  matrixKicker:"Reimbursements",
+  matrixTitle:"What does your insurance cover?",
+  matrixLead:"Children under 18 get most dental care covered by the basic insurance. For adults, cover is limited.",
+  colTreat:"Treatment", colKids:"Basic · under 18", colAdults:"Basic · 18+", colExtra:"Supplementary insurance",
+  st:{yes:"Covered",cond:"Under conditions",no:"Not covered",pol:"Depends on policy"},
+  moreVerg:"All about reimbursements",
+  aboutKicker:"About Adel",
+  aboutTitle:"A dentist who takes the time to explain",
+  aboutShort:"Adel al Neema has been a dentist since 1994. He works as a self-employed dentist in several practices and speaks Dutch, English and Arabic.",
+  aboutBtn:"More about Adel",
+  portrait:"Photo of Adel", portraitSub:"Place a portrait photo here",
+  faqKicker:"Questions", faqTitle:"Frequently asked questions", faqAll:"All questions",
+  ctaTitle:"Make an appointment or ask a question?", ctaBtn:"Get in touch",
+  back:"Treatments", home:"Home", prev:"Previous", next:"Next",
+  priceTitle:"What does it cost?", priceNote:"2026 maximum rates set by the NZa. Lab costs may be added.",
+  tipsTitle:"Tips from Adel",
+  askTitle:"Questions about this treatment?", askText:"Adel is happy to explain, in Dutch, English or Arabic.", askLink:"Get in touch",
+  disclaimer:"This information is general and applies to 2026, including the known changes for 2027. Your own insurance policy determines exactly what is covered.",
+  vergTitle:"Reimbursements",
+  vergLead:"How dental care is insured in the Netherlands: the basic insurance, the deductible, supplementary insurance and prices.",
+  facts:[["Age 0–17","Most dental care is in the basic insurance. No deductible."],["18+","Only dentures, oral surgery and special dental care are in the basic package."],["€ 385","Deductible in 2026. In 2027 it will be € 400."]],
+  stepsTitle:"What happens with a larger treatment",
+  steps:[["Examination","The dentist checks your teeth and explains which treatment you need."],["Cost estimate","Does the treatment cost more than € 250? Then you first receive a written estimate."],["Check your policy","See what your insurance covers. Sometimes approval is needed in advance."],["Treatment","Then you receive the bill, with a code for each treatment."]],
+  insTitle:"Insurance and deductible",
+  tarTitle:"Prices",
+  tarLead:"The Dutch Healthcare Authority (NZa) sets a maximum price for most treatments. Each treatment has a code, which you will see on your bill.",
+  tarPoints:["A dentist may not charge more than the maximum rate.","Does a treatment cost more than € 250? Then you receive a written estimate in advance.","Crowns, bridges and dentures also have lab costs. There is no maximum rate for these.","Cosmetic treatments, such as whitening, have a free rate."],
+  colCode:"Code", colDesc:"Treatment", colPrice:"Max. rate 2026",
+  tarFoot:"Amounts as of 1 January 2026. The NZa updates the rates every year.",
+  overTitle:"About Adel",
+  overLead:"Adel al Neema · general dentist since 1994, with a special interest in surgical procedures.",
+  overText:[
+   "Adel al Neema graduated as a dentist in 1994 and is listed in the Dutch BIG register. As a general dentist he does the full range of work: check-ups, fillings, root canal treatments, crowns and dentures.",
+   "He has a special affinity for surgical procedures, such as tooth extractions. Many people find a procedure stressful, so Adel takes the time to calmly explain beforehand what will happen.",
+   "Adel works as a self-employed dentist in several dental practices. He speaks Dutch, English and Arabic, so you get an explanation of your treatment and its reimbursement in the language you understand best."],
+  overChecks:["BIG-registered dentist","General dentistry for children and adults","Experience with extractions and other surgical procedures","Explanation in Dutch, English and Arabic"],
+  bigTitle:"BIG registration", bigText:"BIG number: 29933877402. You can check the registration yourself in the BIG register.", bigLink:"Go to the BIG register",
+  langsTitle:"Languages",
+  whereTitle:"Where does Adel work?",
+  whereLead:"Adel works on fixed days in several practices. You make an appointment through the practice.",
+  whereRows:[["[Practice name]","[City]","[Days]"],["[Practice name]","[City]","[Days]"]],
+  contactTitle:"Contact",
+  contactLead:"Do you have a question or would you like an appointment with Adel? Contact the practice or send an email.",
+  cAppt:["Make an appointment","You make an appointment through the practice where Adel works. See the overview below."],
+  cMail:["Email","[email address]"],
+  cPhone:["Phone","[phone number]"],
+  urgentTitle:"Urgent problem outside opening hours?",
+  urgentText:"Call your own dental practice first. Outside opening hours, the answering machine tells you which dentist is on duty.",
+  answerLang:"You can write to us in Dutch, English or Arabic.",
+  vqTitle:"Frequently asked questions",
+  fAbout:"Adel al Neema is a BIG-registered general dentist working as a self-employed dentist in several practices.",
+  fTreat:"Treatments", fInfo:"Information", fContact:"Contact", fSources:"Official information",
+  fCopy:"Adel Mondzorg", fNote:"Information about reimbursements is general. Your policy applies."
+ },
+ ar:{
+  logo1:"Adel", logo2:"Mondzorg",
+  langLabel:"اللغة", menuBtn:"القائمة",
+  nav:{behandelingen:"العلاجات",vergoedingen:"التعويضات",over:"عن عادل",vragen:"أسئلة",contact:"اتصل بنا"},
+  topline:["طبيب أسنان مسجّل في سجل BIG","يتحدث الهولندية والإنجليزية والعربية"],
+  heroKicker:"طبيب الأسنان عادل",
+  talkTitle:"شرح بلغتك",
+  talkText:"ليس من السهل دائمًا فهم العلاج أو فاتورة طبيب الأسنان. يشرح عادل ذلك بالهولندية أو الإنجليزية أو العربية، لتعرف بالضبط ما ينتظرك.",
+  heroTitle:"رعاية أسنان جيدة، مشروحة بلغتك",
+  heroLead:"عادل النعمة طبيب أسنان عام لديه خبرة إضافية في العمليات الجراحية مثل خلع الأسنان والأضراس. وفي هذا الموقع تقرأ أيضًا ما يعوّضه تأمينك الصحي.",
+  heroBtn1:"اطّلع على العلاجات", heroBtn2:"اتصل بنا",
+  chip1:["BIG","مسجّل"], chip2:["3","لغات"],
+  trust:[["مسجّل في BIG","مسجّل رسميًا كطبيب أسنان"],["طبيب أسنان عام","من الفحص إلى التاج"],["الجراحة","الخلع وأضراس العقل"],["Nederlands · English · العربية","شرح بلغتك"]],
+  treatKicker:"العلاجات",
+  treatTitle:"كيف يمكن لعادل مساعدتك؟",
+  treatLead:"اختر العلاج. لكل موضوع تقرأ ما هو، وما يعوّضه التأمين، وكم يكلّف تقريبًا.",
+  matrixKicker:"التعويضات",
+  matrixTitle:"ماذا يعوّض تأمينك؟",
+  matrixLead:"الأطفال تحت 18 سنة يحصلون على تعويض معظم علاجات الأسنان من التأمين الأساسي. أما للبالغين فالتغطية محدودة.",
+  colTreat:"العلاج", colKids:"أساسي · تحت 18", colAdults:"أساسي · 18+", colExtra:"التأمين الإضافي",
+  st:{yes:"مغطّى",cond:"بشروط",no:"غير مغطّى",pol:"حسب البوليصة"},
+  moreVerg:"كل شيء عن التعويضات",
+  aboutKicker:"عن عادل",
+  aboutTitle:"طبيب أسنان يأخذ وقته ليشرح",
+  aboutShort:"يعمل عادل النعمة طبيبًا للأسنان منذ عام 1994، ويعمل كطبيب أسنان مستقل في عدة عيادات، ويتحدث الهولندية والإنجليزية والعربية.",
+  aboutBtn:"المزيد عن عادل",
+  portrait:"صورة عادل", portraitSub:"ضع هنا صورة شخصية",
+  faqKicker:"أسئلة", faqTitle:"الأسئلة الشائعة", faqAll:"كل الأسئلة",
+  ctaTitle:"هل تريد حجز موعد أو طرح سؤال؟", ctaBtn:"تواصل معنا",
+  back:"العلاجات", home:"الرئيسية", prev:"السابق", next:"التالي",
+  priceTitle:"كم يكلّف؟", priceNote:"الأسعار القصوى لعام 2026 التي تحددها هيئة NZa. قد تُضاف تكاليف المختبر.",
+  tipsTitle:"نصائح من عادل",
+  askTitle:"لديك أسئلة عن هذا العلاج؟", askText:"يسعد عادل أن يشرح لك بالهولندية أو الإنجليزية أو العربية.", askLink:"تواصل معنا",
+  disclaimer:"هذه معلومات عامة وتنطبق على عام 2026، مع التغييرات المعروفة لعام 2027. ما يُعوَّض لك بالضبط مذكور في شروط تأمينك الصحي.",
+  vergTitle:"التعويضات",
+  vergLead:"كيف يُؤمَّن على رعاية الأسنان في هولندا: التأمين الأساسي، المبلغ الذاتي، التأمين الإضافي والأسعار.",
+  facts:[["من 0 إلى 17 سنة","معظم علاجات الأسنان ضمن التأمين الأساسي، بدون مبلغ ذاتي."],["18 سنة فأكثر","التأمين الأساسي يغطي فقط طقم الأسنان وجراحة الفم والفك ورعاية الأسنان الخاصة."],["€ 385","المبلغ الذاتي في 2026، ويصبح € 400 في 2027."]],
+  stepsTitle:"هكذا تسير الأمور عند علاج كبير",
+  steps:[["الفحص","يفحص الطبيب أسنانك ويشرح العلاج اللازم."],["تقدير التكلفة","إذا كانت التكلفة أكثر من € 250، تحصل أولًا على تقدير مكتوب."],["راجع بوليصتك","تحقّق مما يعوّضه تأمينك. أحيانًا تلزم موافقة مسبقة."],["العلاج","بعد ذلك تصلك الفاتورة، مع رمز لكل علاج."]],
+  insTitle:"التأمين والمبلغ الذاتي",
+  tarTitle:"الأسعار",
+  tarLead:"تحدد هيئة الرعاية الصحية الهولندية (NZa) سعرًا أقصى لمعظم العلاجات. لكل علاج رمز تجده على فاتورتك.",
+  tarPoints:["لا يجوز لطبيب الأسنان أن يطلب أكثر من السعر الأقصى.","إذا كانت التكلفة أكثر من € 250، تحصل مسبقًا على تقدير مكتوب.","للتيجان والجسور وأطقم الأسنان تُضاف تكاليف المختبر، ولا يوجد لها سعر أقصى.","العلاجات التجميلية مثل التبييض لها سعر حر."],
+  colCode:"الرمز", colDesc:"العلاج", colPrice:"السعر الأقصى 2026",
+  tarFoot:"المبالغ اعتبارًا من 1 يناير 2026. تعدّل هيئة NZa الأسعار كل عام.",
+  overTitle:"عن عادل",
+  overLead:"عادل النعمة · طبيب أسنان عام منذ 1994، مع اهتمام خاص بالعمليات الجراحية.",
+  overText:[
+   "تخرّج عادل النعمة طبيبًا للأسنان عام 1994، وهو مسجّل في سجل BIG الهولندي. بصفته طبيب أسنان عامًا يقوم بكل الأعمال: الفحوصات، والحشوات، وعلاج العصب، والتيجان، وأطقم الأسنان.",
+   "لديه اهتمام خاص بالعمليات الجراحية مثل خلع الأسنان والأضراس. كثيرون يشعرون بالتوتر قبل العملية، لذلك يأخذ عادل وقته ليشرح بهدوء ما سيحدث.",
+   "يعمل عادل كطبيب أسنان مستقل في عدة عيادات. يتحدث الهولندية والإنجليزية والعربية، فتحصل على شرح علاجك وتعويضه باللغة التي تفهمها أفضل."],
+  overChecks:["طبيب أسنان مسجّل في سجل BIG","طب أسنان عام للأطفال والبالغين","خبرة في الخلع والعمليات الجراحية الأخرى","شرح بالهولندية والإنجليزية والعربية"],
+  bigTitle:"التسجيل في BIG", bigText:"رقم BIG: 29933877402. يمكنك التحقق من التسجيل بنفسك في سجل BIG.", bigLink:"إلى سجل BIG",
+  langsTitle:"اللغات",
+  whereTitle:"أين يعمل عادل؟",
+  whereLead:"يعمل عادل في أيام محددة في عدة عيادات. تحجز الموعد عن طريق العيادة.",
+  whereRows:[["[اسم العيادة]","[المدينة]","[الأيام]"],["[اسم العيادة]","[المدينة]","[الأيام]"]],
+  contactTitle:"اتصل بنا",
+  contactLead:"هل لديك سؤال أو تريد موعدًا عند عادل؟ تواصل مع العيادة أو أرسل بريدًا إلكترونيًا.",
+  cAppt:["حجز موعد","تحجز الموعد عن طريق العيادة التي يعمل فيها عادل. انظر القائمة أدناه."],
+  cMail:["البريد الإلكتروني","[البريد الإلكتروني]"],
+  cPhone:["الهاتف","[رقم الهاتف]"],
+  urgentTitle:"حالة طارئة خارج أوقات العمل؟",
+  urgentText:"اتصل أولًا بعيادة أسنانك. خارج أوقات العمل يخبرك جهاز الرد الآلي بطبيب الأسنان المناوب.",
+  answerLang:"يمكنك مراسلتنا بالهولندية أو الإنجليزية أو العربية.",
+  vqTitle:"الأسئلة الشائعة",
+  fAbout:"عادل النعمة طبيب أسنان عام مسجّل في سجل BIG، ويعمل كطبيب مستقل في عدة عيادات.",
+  fTreat:"العلاجات", fInfo:"معلومات", fContact:"اتصل بنا", fSources:"معلومات رسمية",
+  fCopy:"Adel Mondzorg", fNote:"المعلومات عن التعويضات عامة، والمرجع هو بوليصتك."
+ }
+};
+
+/* ---------- Foto's (Unsplash, gratis licentie) ---------- */
+const PHOTOS = {hero:"data:image/webp;base64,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", talk:"", room:""};
+
+/* ---------- Weergave ---------- */
+let lang = "nl";
+try { const s = localStorage.getItem("adel-lang"); if (s && UI[s]) lang = s; } catch(e) {}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* [placeholder] tekst opvallend tonen */
+const txt = s => esc(s).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+const fmt = n => '<bdi dir="ltr">€ ' + n.toLocaleString(lang==="en"?"en-GB":"nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2}) + '</bdi>';
+const ARROW = '<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const app = document.getElementById("app");
+const PAGES = ["home","behandelingen","vergoedingen","over","vragen"];
+const EXTRA_LINKS = [["https://zoeken.bigregister.nl","BIG-register"]];
+
+function pill(st){ return '<span class="pill '+st+'">'+esc(UI[lang].st[st])+'</span>'; }
+
+function renderChrome(view){
+  const t = UI[lang];
+  document.getElementById("logo").innerHTML = logoHTML();
+  document.getElementById("topline").innerHTML = t.topline.map(x=>'<span>'+esc(x)+'</span>').join("");
+  const active = CATS.some(c=>c.id===view) ? "behandelingen" : view;
+  const items = ["behandelingen","vergoedingen","over","vragen"];
+  document.getElementById("menu").innerHTML = items.map(k=>'<a href="#'+k+'"'+(k===active?' aria-current="page"':'')+'>'+esc(t.nav[k])+'</a>').join("")
+    ;
+  document.getElementById("burger").textContent = t.menuBtn;
+  document.getElementById("langs").setAttribute("aria-label", t.langLabel);
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  renderFoot();
+}
+
+function treatList(){
+  return '<div class="tlist">'+CATS.map(c=>{
+    const d=c[lang];
+    return '<a class="titem" href="#'+c.id+'"><span class="ic">'+icon(c.id,22)+'</span><b>'+esc(d.t)+'</b>'+ARROW+'<small>'+esc(d.s)+'</small></a>';
+  }).join("")+'</div>';
+}
+
+function matrix(){
+  const cell = v => Array.isArray(v) ? pill(v[0])+'<span class="cell-note">'+esc(v[1][lang])+'</span>' : pill(v);
+  const t = UI[lang];
+  return '<div class="tablebox"><table><thead><tr><th>'+esc(t.colTreat)+'</th><th>'+esc(t.colKids)+'</th><th>'+esc(t.colAdults)+'</th><th>'+esc(t.colExtra)+'</th></tr></thead><tbody>'
+    + MATRIX.map(r=>'<tr><td><a href="#'+r[4]+'">'+esc(r[0][lang])+'</a></td><td>'+cell(r[1])+'</td><td>'+cell(r[2])+'</td><td>'+cell(r[3])+'</td></tr>').join("")
+    + '</tbody></table></div><div class="legend">'+["yes","cond","pol","no"].map(pill).join("")+'</div>';
+}
+
+function faqList(n){
+  const list = n ? FAQ[lang].slice(0,n) : FAQ[lang];
+  return '<div class="faq">'+list.map((q,i)=>'<details id="faq-'+i+'"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("")+'</div>';
+}
+
+function ctaBand(){ return ''; }
+
+function pagehead(title, lead, crumbs, iconId){
+  return '<section class="pagehead"><div class="wrap">'
+    + '<div class="crumb">'+crumbs.map(c=>c[1]?'<a href="#'+c[1]+'">'+esc(c[0])+'</a><span aria-hidden="true">/</span>':'<span>'+esc(c[0])+'</span>').join("")+'</div>'
+    + '<div class="ph-row">'+(iconId?'<span class="ic">'+icon(iconId,28)+'</span>':'')+'<h1>'+esc(title)+'</h1></div>'
+    + (lead?'<p class="lead">'+txt(lead)+'</p>':'')
+    + '</div></section>';
+}
+
+function viewHome(){
+  const t = UI[lang];
+  return '<section class="hero'+(PHOTOS.hero?'':' nophoto')+'"><div class="wrap">'
+    + '<div class="hero-text"><h1>'+esc(t.heroTitle)+'</h1><p class="lead">'+esc(t.heroLead)+'</p>'
+    + '<div class="btns"><a class="btn primary" href="#behandelingen">'+esc(t.heroBtn1)+'</a><a class="btn" href="#vergoedingen">'+esc(t.nav.vergoedingen)+'</a></div></div>'
+    + (PHOTOS.hero ? '<figure class="hero-photo round"><img src="'+PHOTOS.hero+'" alt="Adel al Neema" width="720" height="720" loading="eager"></figure>' : '')
+    + '</div></section>'
+    + '<section class="usp"><div class="wrap"><ul>'+t.trust.map(x=>'<li><b>'+esc(x[0])+'</b> <span>'+esc(x[1])+'</span></li>').join("")+'</ul></div></section>'
+    + '<section class="band"><div class="wrap"><div class="sec-head"><h2>'+esc(t.treatTitle)+'</h2><p class="lead">'+esc(t.treatLead)+'</p></div>'+treatList()+'</div></section>'
+    + (PHOTOS.talk ? '<section class="band tint"><div class="wrap split rev"><figure class="photo"><img src="'+PHOTOS.talk+'" alt="" loading="lazy"></figure><div style="display:grid;gap:18px"><h2>'+esc(t.talkTitle)+'</h2><p class="lead">'+esc(t.talkText)+'</p><div class="langtags"><span lang="nl">Nederlands</span><span lang="en">English</span><span lang="ar">العربية</span></div></div></div></section>' : '')
+    + '<section class="band'+(PHOTOS.talk?'':' tint')+'"><div class="wrap"><div class="sec-head"><h2>'+esc(t.matrixTitle)+'</h2><p class="lead">'+esc(t.matrixLead)+'</p></div>'+matrix()
+    + '<div class="btns" style="margin-top:24px"><a class="btn" href="#vergoedingen">'+esc(t.moreVerg)+'</a></div></div></section>'
+    + '<section class="band"><div class="wrap split"><div style="display:grid;gap:20px"><h2>'+esc(t.aboutTitle)+'</h2><p class="lead">'+txt(t.aboutShort)+'</p>'
+    + '<div class="btns"><a class="btn" href="#over">'+esc(t.aboutBtn)+'</a></div></div><ul class="checks">'+t.overChecks.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></section>'
+    + '<section class="band tint"><div class="wrap"><div class="sec-head"><h2>'+esc(t.faqTitle)+'</h2></div>'+faqList(4)
+    + '<div class="btns" style="margin-top:24px"><a class="btn" href="#vragen">'+esc(t.faqAll)+'</a></div></div></section>'
+    + ctaBand();
+}
+
+function viewTreatments(){
+  const t = UI[lang];
+  return pagehead(t.treatTitle, t.treatLead, [[t.home,"home"],[t.nav.behandelingen]])
+    + (PHOTOS.room ? '<div class="wrap" style="margin-top:40px"><figure class="photo wide"><img src="'+PHOTOS.room+'" alt="" loading="lazy"></figure></div>' : '')
+    + '<section class="band"><div class="wrap">'+treatList()+'</div></section>' + ctaBand();
+}
+
+function viewCat(id){
+  const t = UI[lang], i = CATS.findIndex(c=>c.id===id), c = CATS[i], d = c[lang];
+  const prev = CATS[(i-1+CATS.length)%CATS.length], next = CATS[(i+1)%CATS.length];
+  const blocks = d.b.map(b=>'<div class="block '+b[0]+'"><h3>'+esc(b[1])+' '+(b[0]==="calc"?"":pill(b[0]))+'</h3><ul>'+b[2].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("");
+  const prices = c.prices.length ? '<div class="sidebox"><h3>'+esc(t.priceTitle)+'</h3><div class="prices">'+c.prices.map(k=>'<div><span><code>'+k+'</code> '+esc(PRICES[k][1][lang])+'</span><b>'+fmt(PRICES[k][0])+'</b></div>').join("")+'</div><p class="small">'+esc(t.priceNote)+'</p></div>' : '';
+  return pagehead(d.t, d.i, [[t.home,"home"],[t.back,"behandelingen"],[d.t]], c.id)
+    + '<section class="band"><div class="wrap"><div class="detail"><div class="blocks">'+blocks+'<p class="note">'+esc(t.disclaimer)+'</p></div>'
+    + '<aside class="side">'+prices+'<div class="sidebox"><h3>'+esc(t.tipsTitle)+'</h3><ul>'+d.tips.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>'
+    + '<div class="sidebox ask"><h3>'+esc(t.askTitle)+'</h3><p>'+esc(t.askText)+'</p></div></aside></div>'
+    + '<nav class="pager" aria-label="'+esc(t.prev)+' / '+esc(t.next)+'"><a href="#'+prev.id+'"><small>'+esc(t.prev)+'</small><b>'+esc(prev[lang].t)+'</b></a><a class="next" href="#'+next.id+'"><small>'+esc(t.next)+'</small><b>'+esc(next[lang].t)+'</b></a></nav>'
+    + '</div></section>';
+}
+
+function viewVerg(){
+  const t = UI[lang];
+  const rows = Object.keys(PRICES).map(k=>'<tr><td><code>'+k+'</code></td><td>'+esc(PRICES[k][1][lang])+'</td><td class="num">'+fmt(PRICES[k][0])+'</td></tr>').join("");
+  return pagehead(t.vergTitle, t.vergLead, [[t.home,"home"],[t.vergTitle]])
+    + '<section class="band"><div class="wrap" style="display:grid;gap:40px">'
+    + '<div class="facts">'+t.facts.map(f=>'<div class="fact"><div class="num">'+esc(f[0])+'</div><span>'+esc(f[1])+'</span></div>').join("")+'</div>'
+    + '<div><div class="sec-head"><h2>'+esc(t.matrixTitle)+'</h2></div>'+matrix()+'</div>'
+    + '<div><div class="sec-head"><h2>'+esc(t.stepsTitle)+'</h2></div><ol class="steps">'+t.steps.map(s=>'<li><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>').join("")+'</ol></div>'
+    + '</div></section>'
+    + '<section class="band tint"><div class="wrap"><div class="sec-head"><h2>'+esc(t.insTitle)+'</h2></div><div class="cols2">'
+    + VERZ[lang].map(v=>'<div class="block pol"><h3>'+esc(v[0])+'</h3><ul>'+v[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'</div></div></section>'
+    + '<section class="band"><div class="wrap"><div class="sec-head"><h2>'+esc(t.tarTitle)+'</h2><p class="lead">'+esc(t.tarLead)+'</p></div>'
+    + '<ul class="checks" style="margin-bottom:28px">'+t.tarPoints.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'
+    + '<div class="tablebox"><table><thead><tr><th>'+esc(t.colCode)+'</th><th>'+esc(t.colDesc)+'</th><th class="num">'+esc(t.colPrice)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<p class="small" style="margin-top:12px">'+esc(t.tarFoot)+'</p><p class="note" style="margin-top:20px">'+esc(t.disclaimer)+'</p></div></section>'
+    + ctaBand();
+}
+
+function viewOver(){
+  const t = UI[lang];
+  return pagehead(t.overTitle, t.overLead, [[t.home,"home"],[t.overTitle]])
+    + '<section class="band"><div class="wrap split"><figure class="portrait-img"><img src="data:image/webp;base64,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" alt="Adel al Neema" width="720" height="720" loading="lazy"></figure>'
+    + '<div style="display:grid;gap:18px">'+t.overText.map(p=>'<p style="font-size:1.08rem">'+txt(p)+'</p>').join("")
+    + '<ul class="checks">'+t.overChecks.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></div></section>'
+    + '<section class="band tint"><div class="wrap cols2">'
+    + '<div class="block pol"><h3>'+esc(t.bigTitle)+'</h3><p>'+txt(t.bigText)+'</p><a href="https://zoeken.bigregister.nl" target="_blank" rel="noopener">'+esc(t.bigLink)+'</a></div>'
+    + '<div class="block yes"><h3>'+esc(t.langsTitle)+'</h3><div class="langtags"><span lang="nl">Nederlands</span><span lang="en">English</span><span lang="ar">العربية</span></div></div>'
+    + '</div></section>'
+    + ctaBand();
+}
+
+function whereList(){
+  return '<div class="where">'+UI[lang].whereRows.map(r=>'<div>'+r.map(x=>'<span>'+txt(x)+'</span>').join("")+'</div>').join("")+'</div>';
+}
+
+function viewContact(){
+  const t = UI[lang];
+  const ic = p => '<span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg></span>';
+  return pagehead(t.contactTitle, t.contactLead, [[t.home,"home"],[t.contactTitle]])
+    + '<section class="band"><div class="wrap" style="display:grid;gap:40px"><div class="contact-grid">'
+    + '<div class="ccard">'+ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')+'<h3>'+esc(t.cAppt[0])+'</h3><p>'+esc(t.cAppt[1])+'</p></div>'
+    + '<div class="ccard">'+ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')+'<h3>'+esc(t.cMail[0])+'</h3><p>'+txt(t.cMail[1])+'</p></div>'
+    + '<div class="ccard">'+ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>')+'<h3>'+esc(t.cPhone[0])+'</h3><p>'+txt(t.cPhone[1])+'</p></div>'
+    + '</div><p>'+esc(t.answerLang)+'</p>'
+    + '<div><div class="sec-head"><h2>'+esc(t.whereTitle)+'</h2><p class="lead">'+esc(t.whereLead)+'</p></div>'+whereList()+'</div>'
+    + '<div class="urgent"><b>'+esc(t.urgentTitle)+'</b><p>'+esc(t.urgentText)+'</p></div>'
+    + '</div></section>';
+}
+
+function viewFaq(){
+  const t = UI[lang];
+  return pagehead(t.vqTitle, "", [[t.home,"home"],[t.vqTitle]])
+    + '<section class="band"><div class="wrap">'+faqList(0)+'<p class="note" style="margin-top:24px">'+esc(t.disclaimer)+'</p></div></section>' + ctaBand();
+}
+
+function renderFoot(){
+  const t = UI[lang];
+  document.getElementById("foot").innerHTML = '<div class="fcols">'
+    + '<div style="display:grid;gap:14px;align-content:start"><a class="logo" href="#home" aria-label="Adel Mondzorg">'+logoHTML()+'</a><p>'+esc(t.fAbout)+'</p></div>'
+    + '<div><h4>'+esc(t.fTreat)+'</h4><ul>'+CATS.map(c=>'<li><a href="#'+c.id+'">'+esc(c[lang].t)+'</a></li>').join("")+'</ul></div>'
+    + '<div><h4>'+esc(t.fInfo)+'</h4><ul><li><a href="#vergoedingen">'+esc(t.nav.vergoedingen)+'</a></li><li><a href="#over">'+esc(t.nav.over)+'</a></li><li><a href="#vragen">'+esc(t.nav.vragen)+'</a></li></ul></div>'
+    + '<div><h4>'+esc(t.fSources)+'</h4><ul>'+LINKS.concat(EXTRA_LINKS).map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+esc(l[1])+'</a></li>').join("")+'</ul></div>'
+    + '</div><div class="fbottom"><span>© 2026 '+esc(t.fCopy)+'</span><span>'+esc(t.fNote)+'</span></div>';
+}
+
+function currentView(){
+  const h = (location.hash||"").replace("#","");
+  if (PAGES.includes(h) || CATS.some(c=>c.id===h)) return h;
+  return "home";
+}
+
+function render(scrollTop){
+  const v = currentView();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  renderChrome(v);
+  const map = {home:viewHome,behandelingen:viewTreatments,vergoedingen:viewVerg,over:viewOver,vragen:viewFaq};
+  app.innerHTML = map[v] ? map[v]() : viewCat(v);
+  document.getElementById("menu").classList.remove("open");
+  document.getElementById("burger").setAttribute("aria-expanded","false");
+  if (scrollTop) window.scrollTo(0,0);
+}
+
+document.getElementById("langs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-lang]"); if(!b) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem("adel-lang", lang); } catch(err) {}
+  render(false);
+});
+document.getElementById("burger").addEventListener("click", ()=>{
+  const m = document.getElementById("menu"), open = !m.classList.contains("open");
+  m.classList.toggle("open", open);
+  document.getElementById("burger").setAttribute("aria-expanded", String(open));
+});
+window.addEventListener("hashchange", ()=>render(true));
+render(false);
+</script>
+
+</body>
+</html>
